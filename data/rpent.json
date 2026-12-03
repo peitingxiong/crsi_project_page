@@ -54,9 +54,8 @@
       ]
     ],
     "notes": [
-      "RPent 每次调用都带上整段对话历史（含每步的三张截图），所以输入 token 多，其中 97% 是缓存读取（每局约 11.8 M 缓存读 + 0.30 M 缓存写）；CRSI 每次只发当前状态和两张图，输入少但每次输出更长。",
-      "CRSI 每局结束后的复盘另需约 1 次调用、4–11 万输入 token，未计入表中。RPent 的练习开销只花一次，表中单列。",
-      "token 数来自 Claude CLI 会话记录，按消息去重后求和。"
+      "RPent 每次调用带上全部历史截图，输入多但 97% 是缓存读取；CRSI 每次只发当前状态，输入少、输出长。",
+      "未计入：CRSI 每局复盘（约 1 次调用）。RPent 练习只做一次，单列。token 来自 Claude 会话记录。"
     ]
   },
   "timing": {
@@ -104,19 +103,52 @@
       ]
     ],
     "notes": [
-      "两个框架都是 Claude 思考时仿真暂停，等待时间直接计入每局时长。CRSI 的主循环每一步依次处理左手、右手，两个 agent 排队提问，等待时间相加而不是并行。",
-      "即使两个 agent 改为同时提问，等待最多降到约 9 分钟，每局仍约 25 分钟。剩下的差距来自：CRSI 大部分步数由 π0.5 推理执行（约 16 分钟），RPent 基本只走 move_to（约 6 分钟）；且 CRSI 单只手每局约 70 次调用（定时检查，一半以上结论是“正常，继续”），每次还要输出完整报告。",
-      "按影响大小：① VLA 执行本身慢；② 定时检查使调用多、每次输出长；③ 双 agent 排队叠加等待。RPent 拆分来自 Claude 会话时间戳，合计与表 4 的 11.1 分钟差在启动开销。"
+      "Claude 思考时仿真暂停。CRSI 两个 agent 排队提问，等待时间相加。",
+      "CRSI 更慢的原因，按影响大小：① VLA 执行慢；② 定时检查使调用多、输出长；③ 双 agent 排队等待。"
+    ]
+  },
+  "arms": {
+    "caption": "表 6：双臂调度（Cook Pot，按仿真步数统计，10 局平均）",
+    "columns": [
+      "Method",
+      "两手同时干活",
+      "一手干活、另一手等",
+      "两手都停",
+      "左手空闲",
+      "右手空闲"
+    ],
+    "rows": [
+      [
+        "CRSI",
+        "51.5%",
+        "42.0%",
+        "6.5%",
+        "27.8%",
+        "27.1%"
+      ],
+      [
+        "RPent",
+        "0.3%",
+        "99.7%",
+        "0%",
+        "62.7%",
+        "37.0%"
+      ]
+    ],
+    "notes": [
+      "“干活”指该手在执行 VLA、移动或夹爪指令；hold 算空闲。",
+      "RPent 每条指令只动一只手；CRSI 两个 agent 可同时让 VLA 干活。",
+      "但按真实时间，任一 agent 思考时两手都停，CRSI 的并行优势被抵消。"
     ]
   },
   "videos": {
     "title": "回放",
-    "intro": "选一个 seed，左边 RPent、右边 CRSI。RPent 视频只录了全局视角；最后一个是 RPent 在 seed 10 上的练习局（两次尝试）。",
+    "intro": "选一个 seed，左边 RPent、右边 CRSI。RPent 视频只录了全局视角，顶部黑条显示当前执行的工具调用及参数（黄色为正在动的手）；最后一个是 RPent 在 seed 10 上的练习局（两次尝试）。",
     "items": [
       {
         "label": "seed 0",
         "rpent": {
-          "video": "./assets/videos/rpent/cook_pot/rpent_seed0.mp4",
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed0.mp4?v=3",
           "outcome": "success",
           "caption": "第 1869 步成功"
         },
@@ -129,7 +161,7 @@
       {
         "label": "seed 1",
         "rpent": {
-          "video": "./assets/videos/rpent/cook_pot/rpent_seed1.mp4",
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed1.mp4?v=3",
           "outcome": "success",
           "caption": "第 1031 步成功"
         },
@@ -142,7 +174,7 @@
       {
         "label": "seed 2",
         "rpent": {
-          "video": "./assets/videos/rpent/cook_pot/rpent_seed2.mp4",
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed2.mp4?v=3",
           "outcome": "success",
           "caption": "第 1017 步成功"
         },
@@ -155,7 +187,7 @@
       {
         "label": "seed 3",
         "rpent": {
-          "video": "./assets/videos/rpent/cook_pot/rpent_seed3.mp4",
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed3.mp4?v=3",
           "outcome": "success",
           "caption": "第 1931 步成功"
         },
@@ -168,7 +200,7 @@
       {
         "label": "seed 4",
         "rpent": {
-          "video": "./assets/videos/rpent/cook_pot/rpent_seed4.mp4",
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed4.mp4?v=3",
           "outcome": "success",
           "caption": "第 975 步成功"
         },
@@ -181,7 +213,7 @@
       {
         "label": "seed 5",
         "rpent": {
-          "video": "./assets/videos/rpent/cook_pot/rpent_seed5.mp4",
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed5.mp4?v=3",
           "outcome": "success",
           "caption": "第 957 步成功"
         },
@@ -194,7 +226,7 @@
       {
         "label": "seed 6",
         "rpent": {
-          "video": "./assets/videos/rpent/cook_pot/rpent_seed6.mp4",
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed6.mp4?v=3",
           "outcome": "success",
           "caption": "第 1155 步成功"
         },
@@ -207,7 +239,7 @@
       {
         "label": "seed 7",
         "rpent": {
-          "video": "./assets/videos/rpent/cook_pot/rpent_seed7.mp4",
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed7.mp4?v=3",
           "outcome": "fail",
           "caption": "胡萝卜松手时掉出锅外，找不到后放弃"
         },
@@ -220,7 +252,7 @@
       {
         "label": "seed 8",
         "rpent": {
-          "video": "./assets/videos/rpent/cook_pot/rpent_seed8.mp4",
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed8.mp4?v=3",
           "outcome": "fail",
           "caption": "看似完成但未判成功：胡萝卜贴锅壁，离锅心约 6 cm"
         },
@@ -233,7 +265,7 @@
       {
         "label": "seed 9",
         "rpent": {
-          "video": "./assets/videos/rpent/cook_pot/rpent_seed9.mp4",
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed9.mp4?v=3",
           "outcome": "success",
           "caption": "第 1258 步成功"
         },
@@ -246,7 +278,7 @@
       {
         "label": "练习 seed 10",
         "rpent": {
-          "video": "./assets/videos/rpent/cook_pot/rpent_practice_seed10.mp4",
+          "video": "./assets/videos/rpent/cook_pot/rpent_practice_seed10.mp4?v=3",
           "outcome": "success",
           "caption": "第 1 次锅盖没盖回去未成功，重置后第 2 次成功"
         }
