@@ -44,6 +44,7 @@ Site.load("data/rpent.json", "rpent-container", (el, d) => {
   };
 
   if (d.cost) el.appendChild(table(d.cost.caption, d.cost.columns, d.cost.rows, d.cost.notes));
+  if (d.timing) el.appendChild(table(d.timing.caption, d.timing.columns, d.timing.rows, d.timing.notes));
 
   if (d.seeds?.rows?.length) {
     const cell = (steps, note) => (steps != null ? { ok: true, text: "✓", sub: ` ${steps}` } : { ok: false, text: "✗", sub: ` ${note || ""}` });
