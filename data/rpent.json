@@ -1,0 +1,284 @@
+{
+  "heading": "与 RPent（Harness VLA）对比：Cook Pot",
+  "intro": "RPent 是另一种“agent 指挥 VLA”的框架（arXiv 2607.08448）。我们把它原样接到 RoboPoly 上，和 CRSI 用同一个仿真、同一个 π0.5 微调权重、同一个手臂控制器与安全保护、同一个 Claude 模型，在同样 10 个 seed 上比较。",
+  "protocol": [
+    {
+      "title": "CRSI",
+      "score": "9 / 10",
+      "text": "记忆从空开始，10 个 seed 依次各跑一局；每局结束后复盘、更新记忆（边考边学）。agent 主要监督 VLA，只在需要时介入。"
+    },
+    {
+      "title": "RPent（论文协议）",
+      "score": "8 / 10",
+      "text": "先在 1 个不考的参考 seed（seed 10）上练习，可重置重来，最多 15 次，成功即停（第 2 次成功）。之后记忆冻结只读，在 10 个 seed 上各考一局。"
+    }
+  ],
+  "cost": {
+    "caption": "表 4：Cook Pot 每局平均开销（10 局）",
+    "columns": [
+      "Method",
+      "成功",
+      "仿真步数",
+      "每局时长 (min)",
+      "Claude 调用",
+      "输入 token",
+      "输出 token"
+    ],
+    "rows": [
+      [
+        "CRSI",
+        "9/10",
+        "1431",
+        "33.2",
+        "140",
+        "2.20 M",
+        "87 K"
+      ],
+      [
+        "RPent",
+        "8/10",
+        "1371",
+        "11.1",
+        "66",
+        "12.10 M",
+        "24 K"
+      ],
+      [
+        "RPent 练习（一次性）",
+        "—",
+        "—",
+        "26.6",
+        "161",
+        "53.9 M",
+        "59 K"
+      ]
+    ],
+    "notes": [
+      "RPent 每次调用都带上整段对话历史（含每步的三张截图），所以输入 token 多，其中 97% 是缓存读取（每局约 11.8 M 缓存读 + 0.30 M 缓存写）；CRSI 每次只发当前状态和两张图，输入少但每次输出更长。",
+      "CRSI 每局结束后的复盘另需约 1 次调用、4–11 万输入 token，未计入表中。RPent 的练习开销只花一次，表中单列。",
+      "token 数来自 Claude CLI 会话记录，按消息去重后求和。"
+    ]
+  },
+  "seeds": {
+    "caption": "表 5：逐 seed 结果（数字为成功时的仿真步数）",
+    "rows": [
+      {
+        "seed": 0,
+        "crsi": 1023,
+        "rpent": 1869
+      },
+      {
+        "seed": 1,
+        "crsi": 1499,
+        "rpent": 1031
+      },
+      {
+        "seed": 2,
+        "crsi": 1443,
+        "rpent": 1017
+      },
+      {
+        "seed": 3,
+        "crsi": 1366,
+        "rpent": 1931
+      },
+      {
+        "seed": 4,
+        "crsi": 1108,
+        "rpent": 975
+      },
+      {
+        "seed": 5,
+        "crsi": null,
+        "crsiNote": "3000 步未完成",
+        "rpent": 957
+      },
+      {
+        "seed": 6,
+        "crsi": 1239,
+        "rpent": 1155
+      },
+      {
+        "seed": 7,
+        "crsi": 1143,
+        "rpent": null,
+        "rpentNote": "1146 步时放弃"
+      },
+      {
+        "seed": 8,
+        "crsi": 1139,
+        "rpent": null,
+        "rpentNote": "2370 步时放弃"
+      },
+      {
+        "seed": 9,
+        "crsi": 1352,
+        "rpent": 1258
+      }
+    ]
+  },
+  "videos": {
+    "title": "回放",
+    "intro": "选一个 seed，左边 RPent、右边 CRSI。RPent 视频只录了全局视角；最后一个是 RPent 在 seed 10 上的练习局（两次尝试）。",
+    "items": [
+      {
+        "label": "seed 0",
+        "rpent": {
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed0.mp4",
+          "outcome": "success",
+          "caption": "第 1869 步成功"
+        },
+        "crsi": {
+          "video": "./assets/videos/rpent/cook_pot/crsi_seed0.mp4",
+          "outcome": "success",
+          "caption": "第 1023 步成功"
+        }
+      },
+      {
+        "label": "seed 1",
+        "rpent": {
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed1.mp4",
+          "outcome": "success",
+          "caption": "第 1031 步成功"
+        },
+        "crsi": {
+          "video": "./assets/videos/rpent/cook_pot/crsi_seed1.mp4",
+          "outcome": "success",
+          "caption": "第 1499 步成功"
+        }
+      },
+      {
+        "label": "seed 2",
+        "rpent": {
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed2.mp4",
+          "outcome": "success",
+          "caption": "第 1017 步成功"
+        },
+        "crsi": {
+          "video": "./assets/videos/rpent/cook_pot/crsi_seed2.mp4",
+          "outcome": "success",
+          "caption": "第 1443 步成功"
+        }
+      },
+      {
+        "label": "seed 3",
+        "rpent": {
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed3.mp4",
+          "outcome": "success",
+          "caption": "第 1931 步成功"
+        },
+        "crsi": {
+          "video": "./assets/videos/rpent/cook_pot/crsi_seed3.mp4",
+          "outcome": "success",
+          "caption": "第 1366 步成功"
+        }
+      },
+      {
+        "label": "seed 4",
+        "rpent": {
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed4.mp4",
+          "outcome": "success",
+          "caption": "第 975 步成功"
+        },
+        "crsi": {
+          "video": "./assets/videos/rpent/cook_pot/crsi_seed4.mp4",
+          "outcome": "success",
+          "caption": "第 1108 步成功"
+        }
+      },
+      {
+        "label": "seed 5",
+        "rpent": {
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed5.mp4",
+          "outcome": "success",
+          "caption": "第 957 步成功"
+        },
+        "crsi": {
+          "video": "./assets/videos/rpent/cook_pot/crsi_seed5.mp4",
+          "outcome": "fail",
+          "caption": "3000 步未完成：锅盖没盖正"
+        }
+      },
+      {
+        "label": "seed 6",
+        "rpent": {
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed6.mp4",
+          "outcome": "success",
+          "caption": "第 1155 步成功"
+        },
+        "crsi": {
+          "video": "./assets/videos/rpent/cook_pot/crsi_seed6.mp4",
+          "outcome": "success",
+          "caption": "第 1239 步成功"
+        }
+      },
+      {
+        "label": "seed 7",
+        "rpent": {
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed7.mp4",
+          "outcome": "fail",
+          "caption": "胡萝卜松手时掉出锅外，找不到后放弃"
+        },
+        "crsi": {
+          "video": "./assets/videos/rpent/cook_pot/crsi_seed7.mp4",
+          "outcome": "success",
+          "caption": "第 1143 步成功"
+        }
+      },
+      {
+        "label": "seed 8",
+        "rpent": {
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed8.mp4",
+          "outcome": "fail",
+          "caption": "看似完成但未判成功：胡萝卜贴锅壁，离锅心约 6 cm"
+        },
+        "crsi": {
+          "video": "./assets/videos/rpent/cook_pot/crsi_seed8.mp4",
+          "outcome": "success",
+          "caption": "第 1139 步成功"
+        }
+      },
+      {
+        "label": "seed 9",
+        "rpent": {
+          "video": "./assets/videos/rpent/cook_pot/rpent_seed9.mp4",
+          "outcome": "success",
+          "caption": "第 1258 步成功"
+        },
+        "crsi": {
+          "video": "./assets/videos/rpent/cook_pot/crsi_seed9.mp4",
+          "outcome": "success",
+          "caption": "第 1352 步成功"
+        }
+      },
+      {
+        "label": "练习 seed 10",
+        "rpent": {
+          "video": "./assets/videos/rpent/cook_pot/rpent_practice_seed10.mp4",
+          "outcome": "success",
+          "caption": "第 1 次锅盖没盖回去未成功，重置后第 2 次成功"
+        }
+      }
+    ]
+  },
+  "findingsTitle": "观察",
+  "findings": [
+    {
+      "title": "做法完全不同",
+      "text": "RPent 每局只调 1–2 次 VLA（掀锅盖 128 步），其余抓胡萝卜、放锅盖、双手抬锅全靠 Claude 用 move_to 一步步算坐标完成（每局 23–71 次）。CRSI 主要靠 VLA 完成动作，agent 在卡住时介入。"
+    },
+    {
+      "title": "一次练习迁移得很好",
+      "text": "练习局摸索出的顺序（拿胡萝卜 → VLA 掀盖 → 放胡萝卜 → 盖盖 → 双手交替小步搬锅）在 8 个考试 seed 上直接复现成功。"
+    },
+    {
+      "title": "失败原因",
+      "text": "RPent：seed 7 胡萝卜松手时没落进锅，之后找不到就提前放弃；seed 8 各步看似完成却不判成功，最可能是胡萝卜贴着锅壁（仿真要求离锅心小于 0.75 倍锅半径），Claude 试了多种收尾都没解决。CRSI：seed 5 锅盖没盖正。"
+    },
+    {
+      "title": "更快，但读的 token 更多",
+      "text": "RPent 每局约 11 分钟、66 次调用，比 CRSI 的 33 分钟、140 次少；但因为每次都带全部历史截图，输入 token 约为 CRSI 的 5.5 倍（绝大部分是便宜的缓存读取），输出只有约 1/4。"
+    }
+  ],
+  "shared": "两者相同：RoboPoly 仿真、π0.5（ckpt 10000）、直线伺服控制器与安全守卫、Claude Opus 5.5（effort medium）、每局 3000 步上限、仿真自身的成功判定。"
+}
