@@ -1,0 +1,41 @@
+{
+  "heading": "失败案例",
+  "items": [
+    {
+      "task": "cook_pot",
+      "seed": 5,
+      "video": "./assets/videos/failures/cook_pot_seed5.mp4",
+      "reason": "锅盖没盖正（偏了 7.5 cm，超过 6 cm 的判定线）。agent 以为做完了，一直等到 3000 步。"
+    },
+    {
+      "task": "prepare_snack",
+      "seed": 21,
+      "video": "./assets/videos/failures/prepare_snack_seed21.mp4",
+      "reason": "白盘上的圆面包没有正面朝上。agent 只查了位置，没发现。"
+    },
+    {
+      "task": "prepare_snack",
+      "seed": 55610017,
+      "video": "./assets/videos/failures/prepare_snack_seed55610017.mp4",
+      "reason": "圆面包被挤飞到够不着的地方，白盘一直少一个面包。"
+    },
+    {
+      "task": "exchange_bread",
+      "seed": 2000010,
+      "video": "./assets/videos/failures/exchange_bread_seed2000010.mp4",
+      "reason": "面包被挤飞出桌面，两臂一直在找，最后人为停止。面包太轻（10 g）、摩擦太大（10），不符合真实物理。"
+    },
+    {
+      "task": "food_serve",
+      "seed": 20242,
+      "video": "./assets/videos/failures/food_serve_seed20242.mp4",
+      "reason": "杯子被带飞，面包也掉了，两臂一直用腕部相机找。杯子太轻（3 g）、面包 10 g、摩擦太大（10），不符合真实物理。"
+    },
+    {
+      "task": "food_serve",
+      "seed": 1777182654,
+      "video": "./assets/videos/failures/food_serve_seed1777182654.mp4",
+      "reason": "杯子被手指勾倒，滑落到桌外，两臂一直用腕部相机找。杯子太轻（3 g）、面包 10 g、摩擦太大（10），不符合真实物理。"
+    }
+  ]
+}

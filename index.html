@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- The page title is also set from data/project.json at load time -->
+  <title>CRSI</title>
+  <meta name="description" content="Agent 监督冻结 VLA 的双臂操作项目主页" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261203e" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-name" href="#top" id="nav-name"></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="#overview">概述</a></li>
+        <li><a href="#gallery">视频</a></li>
+        <li><a href="#results">结果</a></li>
+        <li><a href="#failures">失败案例</a></li>
+        <li><a href="#cost">开销</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Every section below is rendered from a data/*.json file by its js/*.js module.
+         Do not hardcode content here: edit the JSON files instead.
+         A section with no data (missing/empty JSON) hides itself automatically. -->
+
+    <section id="hero" class="hero" hidden>
+      <div id="hero-container" class="wrap"></div>
+    </section>
+
+    <section id="overview" class="section" hidden>
+      <div class="wrap">
+        <p class="eyebrow">概述 · Overview</p>
+        <div id="overview-container"></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section band" hidden>
+      <div class="wrap wide">
+        <p class="eyebrow">视频 · Rollouts</p>
+        <div id="gallery-container"></div>
+      </div>
+    </section>
+
+
+    <section id="results" class="section" hidden>
+      <div class="wrap">
+        <p class="eyebrow">结果 · Results</p>
+        <div id="results-container"></div>
+      </div>
+    </section>
+
+    <section id="failures" class="section band" hidden>
+      <div class="wrap wide">
+        <p class="eyebrow">失败案例 · Failures</p>
+        <div id="failures-container"></div>
+      </div>
+    </section>
+    <section id="cost" class="section" hidden>
+      <div class="wrap">
+        <p class="eyebrow">开销 · Cost</p>
+        <div id="cost-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="./js/utils.js?v=20261203e"></script>
+  <script src="./js/hero.js?v=20261203e"></script>
+  <script src="./js/overview.js?v=20261203e"></script>
+  <script src="./js/gallery.js?v=20261203e"></script>
+  <script src="./js/results.js?v=20261203e"></script>
+  <script src="./js/failures.js?v=20261203e"></script>
+  <script src="./js/cost.js?v=20261203e"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+{
+  "heading": "与 DuoMind 对比",
+  "tasks": [
+    {
+      "task": "hang_bag",
+      "version": "v4.4",
+      "agent": {
+        "ok": 10,
+        "n": 10
+      },
+      "vla": {
+        "ok": 5,
+        "n": 10,
+        "limit": 1900
+      },
+      "steps": "771",
+      "note": ""
+    },
+    {
+      "task": "food_serve",
+      "version": "v4.4",
+      "agent": {
+        "ok": 8,
+        "n": 10
+      },
+      "vla": {
+        "ok": 1,
+        "n": 10,
+        "limit": 1500
+      },
+      "steps": "1152",
+      "note": "杯子被甩飞或带倒"
+    },
+    {
+      "task": "prepare_snack",
+      "version": "v4.2",
+      "agent": {
+        "ok": 8,
+        "n": 10
+      },
+      "vla": {
+        "ok": 0,
+        "n": 10,
+        "limit": 2000
+      },
+      "steps": "1299",
+      "note": "1 局面包被挤飞够不着；1 局圆面包没正面朝上"
+    },
+    {
+      "task": "clean_table",
+      "version": "v4.3",
+      "agent": {
+        "ok": 10,
+        "n": 10
+      },
+      "vla": {
+        "ok": 1,
+        "n": 10,
+        "limit": 1500
+      },
+      "steps": "770",
+      "note": ""
+    },
+    {
+      "task": "cook_pot",
+      "version": "v4.0",
+      "agent": {
+        "ok": 9,
+        "n": 10
+      },
+      "vla": {
+        "ok": 0,
+        "n": 10,
+        "limit": 3000
+      },
+      "steps": "1257",
+      "note": "锅盖没盖正"
+    },
+    {
+      "task": "put_object_cabinet",
+      "version": "v4.1",
+      "agent": {
+        "ok": 10,
+        "n": 10
+      },
+      "vla": {
+        "ok": 2,
+        "n": 10,
+        "limit": 3000
+      },
+      "steps": "579",
+      "note": ""
+    },
+    {
+      "task": "exchange_bread",
+      "version": "v4.3 / v4.4",
+      "agent": {
+        "ok": 9,
+        "n": 10
+      },
+      "vla": {
+        "ok": 1,
+        "n": 10,
+        "limit": 3700
+      },
+      "steps": "1675",
+      "note": "1 局面包被捏飞（人为停止）"
+    }
+  ],
+  "compare": {
+    "caption": "表 2：与 DuoMind 对比（成功率 %）",
+    "note": "† 摘自 DuoMind 论文 Table 1。两者评测局数和协议不同，仅作参考。",
+    "rows": [
+      {
+        "label": "CRSI w/ π0.5",
+        "key": "crsi"
+      },
+      {
+        "label": "DuoMind w/ π0.5",
+        "key": "duo",
+        "mark": "†"
+      },
+      {
+        "label": "π0.5 only",
+        "key": "p05",
+        "mark": "†"
+      },
+      {
+        "label": "π0 only",
+        "key": "p0",
+        "mark": "†"
+      }
+    ],
+    "values": {
+      "cook_pot": {
+        "duo": 39.25,
+        "p05": 1.0,
+        "p0": 0.25
+      },
+      "put_object_cabinet": {
+        "duo": 26.5,
+        "p05": 18.5,
+        "p0": 14.5
+      },
+      "clean_table": {
+        "duo": 24.75,
+        "p05": 16.5,
+        "p0": 0.0
+      },
+      "prepare_snack": {
+        "duo": 18.0,
+        "p05": 16.25,
+        "p0": 3.75
+      },
+      "exchange_bread": {
+        "duo": 31.0,
+        "p05": 17.5,
+        "p0": 18.5
+      },
+      "food_serve": {
+        "duo": 32.75,
+        "p05": 29.75,
+        "p0": 22.25
+      },
+      "hang_bag": {
+        "duo": 78.0,
+        "p05": 52.25,
+        "p0": 58.75
+      }
+    },
+    "perBlock": 4
+  },
+  "showDetail": false
+}

@@ -1,0 +1,103 @@
+{
+  "heading": "视频演示",
+  "tasks": [
+    {
+      "task": "hang_bag",
+      "seed": 62,
+      "vla": {
+        "video": "./assets/videos/tasks/hang_bag/vla_seed62.mp4",
+        "outcome": "fail",
+        "caption": "1900 步未完成"
+      },
+      "agent": {
+        "video": "./assets/videos/tasks/hang_bag/claude_seed62.mp4",
+        "outcome": "success",
+        "caption": "第 757 步成功"
+      }
+    },
+    {
+      "task": "food_serve",
+      "seed": 10086,
+      "vla": {
+        "video": "./assets/videos/tasks/food_serve/vla_seed10086.mp4",
+        "outcome": "fail",
+        "caption": "1500 步未完成"
+      },
+      "agent": {
+        "video": "./assets/videos/tasks/food_serve/claude_seed10086.mp4",
+        "outcome": "success",
+        "caption": "第 1120 步成功"
+      }
+    },
+    {
+      "task": "prepare_snack",
+      "seed": 36,
+      "vla": {
+        "video": "./assets/videos/tasks/prepare_snack/vla_seed36.mp4",
+        "outcome": "fail",
+        "caption": "2000 步未完成"
+      },
+      "agent": {
+        "video": "./assets/videos/tasks/prepare_snack/claude_seed36.mp4",
+        "outcome": "success",
+        "caption": "第 1169 步成功"
+      }
+    },
+    {
+      "task": "clean_table",
+      "seed": 856219335,
+      "vla": {
+        "video": "./assets/videos/tasks/clean_table/vla_seed856219335.mp4",
+        "outcome": "fail",
+        "caption": "1500 步未完成"
+      },
+      "agent": {
+        "video": "./assets/videos/tasks/clean_table/claude_seed856219335.mp4",
+        "outcome": "success",
+        "caption": "第 692 步成功"
+      }
+    },
+    {
+      "task": "cook_pot",
+      "seed": 1,
+      "vla": {
+        "video": "./assets/videos/tasks/cook_pot/vla_seed1.mp4",
+        "outcome": "fail",
+        "caption": "卡在“掀盖 + 抓胡萝卜”，3000 步未完成"
+      },
+      "agent": {
+        "video": "./assets/videos/tasks/cook_pot/claude_seed1.mp4",
+        "outcome": "success",
+        "caption": "第 1499 步成功"
+      }
+    },
+    {
+      "task": "put_object_cabinet",
+      "seed": 1344997541,
+      "vla": {
+        "video": "./assets/videos/tasks/put_object_cabinet/vla_seed1344997541.mp4",
+        "outcome": "fail",
+        "caption": "3000 步未完成"
+      },
+      "agent": {
+        "video": "./assets/videos/tasks/put_object_cabinet/claude_seed1344997541.mp4",
+        "outcome": "success",
+        "caption": "第 437 步成功"
+      }
+    },
+    {
+      "task": "exchange_bread",
+      "seed": 2000005,
+      "vla": {
+        "video": "./assets/videos/tasks/exchange_bread/vla_seed2000005.mp4",
+        "outcome": "fail",
+        "caption": "3700 步未完成（面包 10 g）"
+      },
+      "agent": {
+        "video": "./assets/videos/tasks/exchange_bread/claude_seed2000005.mp4",
+        "outcome": "success",
+        "caption": "第 1701 步成功（面包 10 g）"
+      }
+    }
+  ]
+}

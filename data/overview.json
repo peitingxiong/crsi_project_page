@@ -1,0 +1,79 @@
+{
+  "heading": "RoboPoly 双臂任务",
+  "paragraphs": [
+    "RoboPoly 是 DuoMind 提出的双臂长程协作基准，共 7 个任务，每条手臂只能用自己的观测独立控制。7 个任务共用同一个 π0.5 七任务 LoRA 模型。",
+    "CRSI 给每条手臂配一个 agent：平时让冻结的 VLA 执行，卡住时用工具补位，并自己决定何时切到下一条指令。换任务时代码不变，任务卡由 agent 读专家示范自己写。"
+  ],
+  "glanceTitle": "表 1：RoboPoly 各任务成功率（%）",
+  "glanceNote": "每个任务 10 局，括号内为成功局数。",
+  "glance": [
+    {
+      "label": "hang_bag",
+      "rate": 100,
+      "vlaRate": 50,
+      "agentCount": "10/10",
+      "vlaCount": "5/10",
+      "name": "Hang Bag"
+    },
+    {
+      "label": "food_serve",
+      "rate": 80,
+      "vlaRate": 10,
+      "agentCount": "8/10",
+      "vlaCount": "1/10",
+      "name": "Food Serve"
+    },
+    {
+      "label": "prepare_snack",
+      "rate": 80,
+      "vlaRate": 0,
+      "agentCount": "8/10",
+      "vlaCount": "0/10",
+      "name": "Prepare Snack"
+    },
+    {
+      "label": "clean_table",
+      "rate": 100,
+      "vlaRate": 10,
+      "agentCount": "10/10",
+      "vlaCount": "1/10",
+      "name": "Clean Table"
+    },
+    {
+      "label": "cook_pot",
+      "rate": 90,
+      "vlaRate": 0,
+      "agentCount": "9/10",
+      "vlaCount": "0/10",
+      "name": "Cook Pot"
+    },
+    {
+      "label": "put_object_cabinet",
+      "rate": 100,
+      "vlaRate": 20,
+      "agentCount": "10/10",
+      "vlaCount": "2/10",
+      "name": "Put Object Cabinet"
+    },
+    {
+      "label": "exchange_bread",
+      "rate": 90,
+      "vlaRate": 10,
+      "agentCount": "9/10",
+      "vlaCount": "1/10",
+      "name": "Exchange Bread"
+    }
+  ],
+  "methods": [
+    {
+      "key": "agent",
+      "label": "CRSI w/ π0.5"
+    },
+    {
+      "key": "vla",
+      "label": "π0.5 only"
+    }
+  ],
+  "flowTitle": "CRSI 框架",
+  "perBlock": 4
+}

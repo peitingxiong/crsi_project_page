@@ -1,0 +1,18 @@
+{
+  "shortName": "CRSI",
+  "title": "Communication Recursive Self-Improvement",
+  "note": "仿真结果，更新于 2026-12-02。",
+  "links": [
+    {
+      "label": "看视频",
+      "url": "#gallery",
+      "style": "primary"
+    },
+    {
+      "label": "看结果",
+      "url": "#results",
+      "style": "secondary"
+    }
+  ],
+  "footer": "CRSI 项目主页 · 基于 cc-academic-website 模板"
+}
